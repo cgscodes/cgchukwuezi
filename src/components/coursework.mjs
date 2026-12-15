@@ -49,6 +49,7 @@ export function playground() {
       "Room<br><em>to play.</em>",
       "Playground Assignments / Web development experiments",
     ) +
+    `<section class="section-wrap course-projects"><h2>Featured</h2>${entry("Aesthesia", "Interactive web experience.", "https://cgscodes.github.io/aesthesia/", "Open site")}</section>` +
     groups
       .map(
         ([title, items]) =>

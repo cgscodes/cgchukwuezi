@@ -19,6 +19,19 @@ export const categories = [
 ];
 export const projects = [
   {
+    id: "aesthesia",
+    title: "Aesthesia",
+    category: "software",
+    discipline: "Web development · Interactive experience",
+    description: "An interactive web experience built for the web.",
+    role: "Web development",
+    tools: ["HTML", "CSS", "JavaScript"],
+    href: "https://cgscodes.github.io/aesthesia/",
+    action: "Open site",
+    visual: "aesthesia",
+    featured: true,
+  },
+  {
     id: "racklab",
     title: "RackLab",
     category: "software",
@@ -31,7 +44,7 @@ export const projects = [
     href: "https://cgscodes.github.io/RackLab/",
     action: "Open application",
     visual: "racklab",
-    featured: true,
+    featured: false,
     // CONTENT NOTE: confirm the precise project role before expanding this neutral discipline label.
   },
   {

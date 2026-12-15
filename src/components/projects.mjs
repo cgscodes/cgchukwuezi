@@ -11,6 +11,8 @@ function visual(p) {
     return `<figure class="project-visual wave-visual"><a href="${p.reel}"${external(p.reel)} aria-label="Watch Promoting WAVE on Instagram (opens in a new tab)"><img src="/assets/work/wave-promo-reel-thumbnail.jpg" srcset="/assets/work/wave-promo-reel-thumbnail-small.jpg 640w, /assets/work/wave-promo-reel-thumbnail.jpg 1053w" sizes="(max-width: 700px) 92vw, 55vw" width="1053" height="862" loading="lazy" decoding="async" alt="Three people talking in a campus hallway in the WAVE promotional video."><span class="visual-caption">Promoting WAVE ${icon("external")}</span></a><figcaption>A short promotional video introducing WAVE and its role in the campus event experience.</figcaption></figure>`;
   if (p.visual === "text") return "";
   const artwork = {
+    aesthesia:
+      '<span class="visual-small">Interactive web experience</span><span class="visual-type">Aes<em>thesia.</em></span><span class="visual-foot">Web development / Exploration</span>',
     nmi: '<span class="visual-small">New Media Institute</span><span class="visual-type">A place<br>to <em>explore.</em></span><span class="visual-foot">Development / Design / Discovery</span>',
     scholarship:
       '<span class="visual-small">Scholarship navigation prototype</span><span class="visual-type">Opportunity,<br><em>within reach.</em></span><span class="visual-foot">Bank of America Code-A-Thon</span>',
@@ -24,7 +26,7 @@ export function projectCard(p, index = 0, featured = false) {
 }
 export const externalSocialProjectCard = (p, i) => projectCard(p, i);
 export function categoryControls() {
-  return `<div class="work-controls glass glass-standard" hidden><div class="filter-buttons" role="group" aria-label="Filter work by discipline"><button type="button" aria-pressed="true" data-filter="all">All Work <span>08</span></button>${categories.map((c) => `<button type="button" aria-pressed="false" data-filter="${c.id}">${c.title}</button>`).join("")}</div><p class="sr-only" id="filter-status" role="status" aria-live="polite"></p></div>`;
+  return `<div class="work-controls glass glass-standard" hidden><div class="filter-buttons" role="group" aria-label="Filter work by discipline"><button type="button" aria-pressed="true" data-filter="all">All Work <span>${projects.length}</span></button>${categories.map((c) => `<button type="button" aria-pressed="false" data-filter="${c.id}">${c.title}</button>`).join("")}</div><p class="sr-only" id="filter-status" role="status" aria-live="polite"></p></div>`;
 }
 export function workCollection() {
   return `${categoryControls()}${categories
@@ -42,5 +44,5 @@ export function workCollection() {
     .join("")}`;
 }
 export function selectedWork() {
-  return `<section id="work" class="selected-work section-wrap"><div class="section-heading"><p class="eyebrow">01 / Selected Work</p><a class="text-link" href="/work/">The full collection ${icon("right")}</a></div><div class="work-heading"><h2>Different disciplines.<br><em>One curious mind.</em></h2><p>From the systems behind an experience to the details that make it feel right.</p></div><div class="project-grid home-projects">${projectCard(projects[0], 0, true)}${projectCard(projects[1], 1)}${projectCard(projects[3], 3)}</div><div class="discipline-links">${categories.map((c) => `<a href="/work/?category=${c.id}#category-${c.id}"><span>${c.title}</span>${icon("external")}</a>`).join("")}</div></section>`;
+  return `<section id="work" class="selected-work section-wrap"><div class="section-heading"><p class="eyebrow">01 / Selected Work</p><a class="text-link" href="/work/">The full collection ${icon("right")}</a></div><div class="work-heading"><h2>Different disciplines.<br><em>One curious mind.</em></h2><p>From the systems behind an experience to the details that make it feel right.</p></div><div class="project-grid home-projects">${projectCard(projects[0], 0, true)}${projectCard(projects[2], 2)}${projectCard(projects[4], 4)}</div><div class="discipline-links">${categories.map((c) => `<a href="/work/?category=${c.id}#category-${c.id}"><span>${c.title}</span>${icon("external")}</a>`).join("")}</div></section>`;
 }

@@ -131,8 +131,8 @@ await mobile.goto(previewOrigin + "/work/");
 for (const [filter, count] of [
   ["Graphic Design & PR", 2],
   ["UX & Product Design", 3],
-  ["Software & Development", 3],
-  ["All Work", 8],
+  ["Software & Development", 4],
+  ["All Work", 9],
 ]) {
   await mobile
     .getByRole("button", { name: filter, exact: filter !== "All Work" })
@@ -147,7 +147,7 @@ await mobile
   .getByRole("button", { name: "Graphic Design & PR", exact: true })
   .focus();
 await mobile.keyboard.press("Home");
-assert.equal(await mobile.locator(".project-entry:visible").count(), 8);
+assert.equal(await mobile.locator(".project-entry:visible").count(), 9);
 assert(!new URL(mobile.url()).searchParams.has("category"));
 await mobile.goBack();
 assert.equal(await mobile.locator(".project-entry:visible").count(), 2);
@@ -160,11 +160,13 @@ assert.equal(
     .evaluate((el) => window.getComputedStyle(el).animationName),
   "none",
 );
-await mobile.locator(".stage-host").scrollIntoViewIfNeeded();
-await mobile.locator(".ss-stage").waitFor();
-await mobile
-  .locator(".racklab-visual")
-  .screenshot({ path: "artifacts/racklab-reduced-motion.png" });
+if (await mobile.locator(".stage-host").count()) {
+  await mobile.locator(".stage-host").scrollIntoViewIfNeeded();
+  await mobile.locator(".ss-stage").waitFor();
+  await mobile
+    .locator(".racklab-visual")
+    .screenshot({ path: "artifacts/racklab-reduced-motion.png" });
+}
 await mobile.setViewportSize({ width: 720, height: 1000 });
 await mobile.goto(previewOrigin + "/");
 assert(
