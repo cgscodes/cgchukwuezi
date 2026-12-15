@@ -7,6 +7,8 @@ function visual(p) {
   // No approved PR imagery: let real organization names, roles and descriptions lead.
   if (p.category === "graphic") return "";
   if (p.visual === "racklab") return stageShowScene();
+  if (p.visual === "aesthesia")
+    return `<figure class="project-visual aesthesia-visual"><img src="/assets/work/aesthesia-interface.png" width="1440" height="900" loading="lazy" decoding="async" alt="Aesthesia interactive museum gallery showing a framed painting in a softly lit room with navigation controls."><figcaption>Live Aesthesia gallery interface</figcaption></figure>`;
   if (p.visual === "wave")
     return `<figure class="project-visual wave-visual"><a href="${p.reel}"${external(p.reel)} aria-label="Watch Promoting WAVE on Instagram (opens in a new tab)"><img src="/assets/work/wave-promo-reel-thumbnail.jpg" srcset="/assets/work/wave-promo-reel-thumbnail-small.jpg 640w, /assets/work/wave-promo-reel-thumbnail.jpg 1053w" sizes="(max-width: 700px) 92vw, 55vw" width="1053" height="862" loading="lazy" decoding="async" alt="Three people talking in a campus hallway in the WAVE promotional video."><span class="visual-caption">Promoting WAVE ${icon("external")}</span></a><figcaption>A short promotional video introducing WAVE and its role in the campus event experience.</figcaption></figure>`;
   if (p.visual === "text") return "";
